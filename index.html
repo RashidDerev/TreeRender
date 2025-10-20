@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TreeRender — тестовое</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>TreeRender</h1>
+    <p class="desc">
+      Введите текстовое определение дерева и нажмите <kbd>Отрисовать</kbd>.
+      Формат: скобочная запись. Пример:
+      <code>(1 (2 (4 5 6 (7) 108 (9)) 3))</code>
+    </p>
+
+    <label for="input" class="label">Ввод</label>
+    <textarea id="input" rows="6" spellcheck="false" placeholder="(1 (2 (4 5 6 (7) 108 (9)) 3))"></textarea>
+
+    <div class="controls">
+      <button id="render">Отрисовать</button>
+      <button id="example" class="ghost">Пример</button>
+      <button id="clear" class="ghost">Очистить</button>
+    </div>
+
+    <label for="output" class="label">Вывод</label>
+    <pre id="output" class="monospace" aria-live="polite"></pre>
+
+    <details class="help">
+      <summary>Формат входных данных и примеры</summary>
+      <ul>
+        <li><code>(A (B C (D) E))</code> — узлы могут быть любыми токенами без пробелов/скобок.</li>
+        <li>Ребёнок с потомками допускается в двух эквивалентных формах:
+          <code>(X a b)</code> и <code>X (a b)</code>.</li>
+        <li>Лишние пробелы и переносы строк игнорируются.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
